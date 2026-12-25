@@ -114,7 +114,7 @@ apertura(b){const v=[1.8,2.8,4,5.6,8,11,16,22];
 velocidad(b){const v=[8,15,30,60,125,250,500,1000,2000];
  b.innerHTML=`<div id="f"></div><div class="ctl">${slider('sp','Velocidad',8,3,'Lenta','Rápida')}<p class="say" aria-live="polite"></p></div>`;
  const f=foto(b.querySelector('#f'),{run:true});f.set({});
- wire(b,'sp',v,vel,x=>{f.set({move:moveT(x),blur:4});b.querySelector('.say').innerHTML=x<60?'<b>Muy movida.</b> Mientras el sensor recibía luz, ella avanzó bastante.':x<250?'<b>Todavía movida.</b> El fondo está quieto, pero ella no.':x<500?'<b>Casi.</b> Alcanza si camina, pero corriendo se nota en manos y pies.':'<b>Congelada.</b> El tiempo es tan corto que casi no llegó a moverse.'})()},
+ wire(b,'sp',v,vel,x=>{f.set({move:moveT(x),blur:4});b.querySelector('.say').innerHTML=x<60?'<b>Muy movida.</b> Mientras el sensor recibía luz, ella avanzó bastante.':x<250?'<b>Todavía movida.</b> El fondo está quieto, pero ella no.':x<500?'<b>Casi.</b> Alcanza si camina, pero corriendo se nota en manos y pies.':x<1000?'<b>Casi congelada.</b> Es un buen mínimo. Si salta o pasa muy cerca, subí a 1/1000.':'<b>Congelada.</b> El tiempo es tan corto que casi no llegó a moverse.'})()},
 iso(b){const v=[100,200,400,800,1600,3200,6400,12800,25600,51200];
  b.innerHTML=`<div id="f"></div><div class="ctl">${slider('is','ISO',9,1,'Limpio','Con ruido')}<p class="say" aria-live="polite"></p></div>`;
  const f=foto(b.querySelector('#f'),{fondo:'casa',s:1.3});
