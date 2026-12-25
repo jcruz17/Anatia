@@ -1,16 +1,26 @@
 // Contenido del curso. Para sumar una lección: agregala en LECCIONES y poné su id en la semana que corresponda.
 // No cambies los id: el avance guardado se busca por id.
+// pr: ejercicios de la semana. top: qué se mira en las 3 fotos, además de NITIDEZ, LUZ, ENCUADRE y MOMENTO.
 const SEMANAS=[
-{id:1,t:'Qué es una cámara',d:'Qué pasa adentro cuando apretás el botón y qué significa lo que ves en la pantalla.',l:['camara','sensor','lente','pantalla'],
- m:'Sacá la misma escena de tu casa a 20 mm y a 70 mm, sin moverte de lugar. Después sacá un retrato a 70 mm cerca de una ventana. Compará las tres.'},
+{id:1,t:'Qué es una cámara',d:'Qué pasa adentro cuando apretás el botón y qué significa lo que ves en la pantalla.',l:['camara','sensor','lente','pantalla','encuadre'],
+ pr:['Sacá la misma escena de tu casa a 20 mm y a 70 mm, sin moverte de lugar.','Hacé un retrato a 70 mm cerca de una ventana, con el fondo despejado.','Elegí un objeto y sacale 5 fotos distintas: de lejos, de cerca, de arriba, de abajo y de costado.'],top:'Encuadre simple: se entiende enseguida cuál es el protagonista.'},
 {id:2,t:'Exposición',d:'Los tres controles que deciden cuánta luz entra y cómo se ve la foto.',l:['exposicion','apertura','velocidad','iso','triangulo'],
- m:'En modo A, sacá un mismo objeto cercano a F4, F8 y F16. Mirá cómo cambia el fondo, y qué velocidad e ISO eligió la cámara en cada una.'},
-{id:3,t:'Foco y lentes',d:'Que los ojos salgan nítidos y que elijas el zoom a propósito.',tp:'Cómo enfoca la cámara · AF-S y AF-C · Seguir los ojos · Profundidad de campo · Cuándo usar 20, 35, 50 y 70 mm'},
-{id:4,t:'Luz',d:'Aprender a ver de dónde viene la luz antes de disparar.',tp:'Luz dura y suave · Luz de ventana · Sol de mediodía · Hora dorada · Contraluz · Balance de blancos · Noche'},
-{id:5,t:'Composición',d:'Qué dejar adentro de la foto y qué dejar afuera.',tp:'Regla de tercios · Fondos limpios · Líneas y marcos · Capas y profundidad · Altura de la cámara'},
-{id:6,t:'Retratos de familia',d:'Adultos y chicos, con gestos naturales.',tp:'Poses naturales · Fotografiar a chicos inquietos · Congelar el movimiento · Ráfaga · Fotos en casa'},
-{id:7,t:'Viajes: ciudad y paisaje',d:'Fotos de turismo que no parezcan postales repetidas.',tp:'Lugares famosos · Gente y escala · Paisaje nítido · Ciudad de noche · Qué llevar'},
-{id:8,t:'Edición e historia',d:'Elegir, mejorar y ordenar tus fotos.',tp:'Elegir las mejores · Luz y color en Lightroom · Recortar · RAW · Armar una serie de 8 fotos'}];
+ pr:['En modo A, sacá un mismo objeto cercano a F4, F8 y F16. Mirá cómo cambia el fondo.','Fotografiá a alguien caminando o corriendo hasta que salga nítido. Anotá la velocidad.','De noche en casa, sacá una foto con ISO AUTO. Anotá el ISO y buscá más luz para bajarlo.'],top:'Exposición elegida a propósito: detalle en la cara y en las zonas claras.'},
+{id:3,t:'Foco y nitidez',d:'Que los ojos salgan nítidos, y saber qué falló cuando no.',l:['foco','borrosa','profundidad','milimetros','elegir'],
+ pr:['Retrato a F4 y 70 mm con el foco en el ojo más cercano. Ampliá la foto y comprobalo.','Una misma persona a F4: primero pegada a la pared y después a 3 metros de ella.','Sacá una ráfaga de alguien en movimiento y quedate con una sola foto.'],top:'Foco en el lugar correcto: el ojo, o lo que quisiste destacar.'},
+{id:4,t:'Luz',d:'Aprender a ver de dónde viene la luz antes de disparar.',l:['calidad','direccion','horas','medicion','blancos'],
+ pr:['Retrato junto a una ventana, con la persona de costado y después de frente a la luz.','El mismo lugar al mediodía y una hora antes del atardecer.','Una escena muy clara o muy oscura con compensación en −1, 0 y +1.'],top:'La luz ayuda a la foto: dirección clara y piel sin manchas de sol.'},
+{id:5,t:'Composición',d:'Qué dejar adentro de la foto, dónde ponerlo y desde qué altura.',l:['simplificar','tercios','altura','lineas','capas'],
+ pr:['Una persona en el mismo lugar, moviéndote vos hasta limpiar el fondo.','Tres fotos de una calle usando líneas que lleven hacia alguien.','Una foto con algo cerca, algo en el medio y algo lejos.'],top:'El ojo va directo al protagonista y nada sobra en los bordes.'},
+{id:6,t:'Retratos de familia',d:'Adultos y chicos, con gestos naturales.',l:['poses','chicos','congelar','casa'],
+ pr:['Dos personas haciendo algo juntas, sin mirar a cámara.','Diez minutos de juego a la altura de los ojos, sin pedir sonrisas.','Un retrato en casa con las lámparas apagadas y luz de ventana.'],top:'Un gesto verdadero: se siente algo entre las personas o en la mirada.'},
+{id:7,t:'Viajes: ciudad y paisaje',d:'Fotos de turismo que no parezcan postales repetidas.',l:['lugares','escala','paisaje','noche','telefono'],
+ pr:['Un lugar conocido de tu ciudad, con alguien cerca de la cámara y el lugar atrás.','Un paisaje o una vista amplia con una persona chiquita que muestre el tamaño.','Una calle de noche, apoyado en algo firme.'],top:'Muestra el lugar y también que ustedes estuvieron ahí.'},
+{id:8,t:'Edición e historia',d:'Mejorar tus fotos y contar algo con varias.',l:['editar','recortar','raw','serie','final'],
+ pr:['Editá 5 fotos moviendo solo luz, contraste y temperatura.','Recortá una foto vieja hasta que quede una sola idea.','Un día en la vida: más o menos una foto por hora. Quedate con las tres mejores.'],top:'La edición no se nota, y las tres fotos juntas cuentan algo.'}];
+
+// Lo que se evalúa en todas las semanas, del 1 al 5
+const CRITERIOS=[['Nitidez','Lo importante está nítido, sin movimiento no buscado.'],['Luz','La cara o el lugar se ven bien, sin zonas quemadas que molesten.'],['Encuadre','Hay un protagonista claro y nada distrae en los bordes.'],['Momento','El gesto, la acción o la escena valen la foto.']];
 
 const LECCIONES={
 camara:{t:'Qué pasa cuando sacás una foto',i:'Una cámara es una caja oscura que deja entrar luz por un instante y la guarda.',sim:'camara',
@@ -112,4 +122,32 @@ const GLOSARIO=[
 ['Hora dorada','El rato después del amanecer y antes del atardecer, con luz baja y cálida.','','Luz y encuadre'],
 ['Contraluz','La luz viene de atrás del sujeto.','','Luz y encuadre'],
 ['Encuadre','Lo que decidís dejar dentro de la foto.','','Luz y encuadre'],
-['Regla de tercios','Ubicar lo importante sobre las líneas de una grilla de 3 × 3.','Podés activar esa grilla en la cámara.','Luz y encuadre']];
+['Regla de tercios','Ubicar lo importante sobre las líneas de una grilla de 3 × 3.','Podés activar esa grilla en la cámara.','Luz y encuadre'],
+['Punto de enfoque','El lugar de la imagen donde la cámara busca la nitidez.','Ponelo sobre el ojo.','Foco'],
+['Seguimiento','Función que mantiene el foco sobre alguien que se mueve por el cuadro.','','Foco'],
+['Perspectiva','La relación de tamaños entre lo cercano y lo lejano. Depende de dónde te parás.','','El lente'],
+['Compresión','Efecto de fondo grande y cercano al fotografiar desde lejos con más milímetros.','','El lente'],
+['Filtro','Vidrio que se enrosca en el lente. Puede protegerlo, oscurecer o quitar reflejos.','No hace falta para empezar.','El lente'],
+['Medición','La forma en que la cámara calcula cuánta luz hay. También se llama fotometría.','','Exposición'],
+['Gris medio','El tono intermedio al que la cámara intenta llevar el promedio de la escena.','Por eso la nieve sale gris.','Exposición'],
+['Temperatura de color','Qué tan cálida o fría es una luz. Se mide en kelvin.','Lámpara: unos 3000 K. Sol del mediodía: unos 5500 K.','La imagen'],
+['Contraste','La diferencia entre las zonas claras y las oscuras.','','La imagen'],
+['Saturación','La intensidad de los colores.','Subirla mucho arruina la piel.','La imagen'],
+['Altas luces','Las zonas más claras de la foto.','','La imagen'],
+['Revelado','El ajuste de luz y color de una foto RAW en una app.','','La imagen'],
+['Recorte','Quitar los bordes de una foto para mejorar el encuadre.','','La imagen'],
+['Copia de seguridad','Una segunda copia de tus fotos guardada en otro lugar.','Hacela antes de formatear la tarjeta.','La imagen'],
+['Luz lateral','Luz que viene de un costado y muestra volumen.','','Luz y encuadre'],
+['Luz de relleno','Luz más débil que aclara las sombras.','Una pared blanca cercana.','Luz y encuadre'],
+['Hora azul','El rato antes del amanecer y después del atardecer, con cielo azul profundo.','','Luz y encuadre'],
+['Flash','Luz muy breve que dispara la cámara o un accesorio.','Este curso trabaja con luz natural.','Luz y encuadre'],
+['Líneas guía','Líneas de la escena que llevan la mirada hacia el protagonista.','Un camino, una baranda.','Luz y encuadre'],
+['Espacio negativo','Zona vacía que hace resaltar al protagonista.','Una pared lisa o el cielo.','Luz y encuadre'],
+['Primer plano','Lo que está más cerca de la cámara. También, un encuadre cerrado de la cara.','','Luz y encuadre'],
+['Plano general','Foto amplia que muestra dónde pasa la escena.','','Luz y encuadre'],
+['Plano detalle','Foto de algo chico y significativo.','Unas manos, unos zapatos.','Luz y encuadre'],
+['Escala','El tamaño real de un lugar, mostrado con algo conocido.','Una persona frente a una montaña.','Luz y encuadre'],
+['Retrato ambiental','Retrato que incluye el lugar donde está la persona.','','Luz y encuadre'],
+['Serie','Grupo de fotos que juntas cuentan una historia.','','Luz y encuadre'],
+['Trípode','Soporte de tres patas que deja la cámara quieta.','','La cámara'],
+['Temporizador','Espera unos segundos antes de sacar la foto.','Evita mover la cámara al apretar.','La cámara']];
