@@ -1,0 +1,59 @@
+{
+const $=s=>document.querySelector(s),V=$('#vista'),CLAVE='foto-avance';
+const TICK='<span class="tick"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7.5l3.5 3.5L12 3.5" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></span>';
+const ORDEN=SEMANAS.flatMap(s=>s.l||[]),semDe=id=>SEMANAS.find(s=>s.l?.includes(id));
+const G=new Map(GLOSARIO.map(g=>[g[0],g])),esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const def=g=>`<div><dt>${g[0]}</dt><dd>${g[1]}${g[2]?`<em>${g[2]}</em>`:''}</dd></div>`;
+
+// Avance: {id:{ok:bool,t:ms}}. Queda en este navegador y, cuando se puede, en la cuenta para verlo en otros dispositivos.
+let av={},col=null,mem={q:'',i:0};
+try{av=JSON.parse(localStorage.getItem(CLAVE))||{}}catch{}
+const ok=id=>!!av[id]?.ok;
+const local=()=>{try{localStorage.setItem(CLAVE,JSON.stringify(av))}catch{}};
+const subir=id=>col?.doc(id).set(av[id]).catch(()=>aviso('No se pudo guardar en tu cuenta. Tu avance queda en este dispositivo.'));
+const marcar=(id,v)=>{av[id]={ok:v,t:Date.now()};local();subir(id)};
+const aviso=t=>{const e=$('#guardado');if(e)e.textContent=t};
+(async()=>{try{const u=await window.claude?.use('user'),db=await window.claude?.use('db'),id=await u?.id();if(!db||!id)return;
+ col=db.collection('data/users/'+id);let primera=true;
+ col.onSnapshot(s=>{let cambio=false;const hay=new Set();s.docs.forEach(d=>{const x=d.data();hay.add(d.id);if(x&&typeof x.t==='number'&&x.t>(av[d.id]?.t||0)){av[d.id]={ok:!!x.ok,t:x.t};cambio=true}});
+  if(primera&&!s.metadata?.fromCache){primera=false;Object.keys(av).forEach(k=>{const d=s.docs.find(d=>d.id===k);if(!d||(d.data()?.t||0)<av[k].t)subir(k)})}
+  if(cambio){local();if(!LECCIONES[ruta()])ver(false)}},()=>{col=null});
+}catch{}})();
+
+const ruta=()=>location.hash.slice(1)||'curso';
+function curso(){const n=ORDEN.filter(ok).length,sig=ORDEN.find(i=>!ok(i));
+ return `<header class="band hero"><div><div class="txt"><h1>Fotografía desde cero</h1><p>Primero entendés la cámara. Después, retratos y viajes.</p><a class="btn" href="#${sig||'repaso'}">${sig?(n?'Seguir: ':'Empezar: ')+LECCIONES[sig].t:'Repasar definiciones'}</a><div class="bar" aria-hidden="true"><i style="width:${n/ORDEN.length*100}%"></i></div><small>${n} de ${ORDEN.length} lecciones hechas</small></div><div>${camaraSVG()}</div></div></header>
+<section class="band"><h2>Cronograma de 8 semanas</h2><p style="margin-top:8px">Unos 10 minutos por lección y una misión por semana, sin horarios. Si una semana no podés, seguís la próxima.</p><ol class="weeks">${SEMANAS.map(s=>`<li><div class="wk">Semana ${s.id}${s.l?'':'<span>En preparación</span>'}</div><div><h3>${s.t}</h3><p>${s.d}${s.dom?' '+s.dom:''}</p>${s.l?`<ul class="les">${s.l.map(i=>`<li><a href="#${i}" class="${ok(i)?'done':''}"${ok(i)?` aria-label="${LECCIONES[i].t}, hecha"`:''}>${TICK}${LECCIONES[i].t}</a></li>`).join('')}</ul><div class="mis"><h3>Misión de la semana</h3><p>${s.m}</p><button class="btn" data-m="mision-${s.id}" aria-pressed="${ok('mision-'+s.id)}">${ok('mision-'+s.id)?'Misión hecha':'Marcar como hecha'}</button></div>`:`<p class="topics">${s.tp}</p>`}</div></li>`).join('')}</ol><p class="save" id="guardado">Tu avance se guarda solo.</p></section>`}
+function leccion(id){const L=LECCIONES[id],s=semDe(id),k=ORDEN.indexOf(id),n=ORDEN[k+1];
+ return `<header class="band head"><p class="where"><a href="#curso">Semana ${s.id}</a>, lección ${s.l.indexOf(id)+1} de ${s.l.length}</p><h1>${L.t}</h1><p>${L.i}</p></header>
+<section class="band sim" aria-label="Simulador"><div class="simbox" id="sim"></div></section>
+<section class="band"><div class="pts">${L.p.map(p=>`<div><h3>${p[0]}</h3><p>${p[1]}</p></div>`).join('')}</div></section>
+<section class="band practica"><h2>Ahora en tu cámara</h2><ol>${L.s.map(x=>`<li>${x}</li>`).join('')}</ol></section>
+<section class="band"><h2>Comprobá si quedó</h2>${L.q.map((q,i)=>`<fieldset class="q" data-q="${i}"><legend>${q[0]}</legend>${q[1].map((o,j)=>`<button data-o="${j}">${o}</button>`).join('')}<p aria-live="polite"></p></fieldset>`).join('')}</section>
+<section class="band" style="padding-top:0"><h2>Palabras de esta lección</h2><dl>${L.g.map(x=>def(G.get(x))).join('')}</dl></section>
+<section class="band next"><div class="row"><button class="btn" id="hecha">${ok(id)?(n?'Siguiente: '+LECCIONES[n].t:'Volver al curso'):n?'Lección hecha, seguir':'Lección hecha'}</button>${ok(id)?'<button class="btn sec" id="deshacer">Marcar como no hecha</button>':''}<a class="btn sec" href="#curso">Ver cronograma</a></div></section>`}
+function lista(q){const n=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),t=n(q.trim()),r=GLOSARIO.filter(g=>!t||n(g[0]+' '+g[1]).includes(t)),gs=[...new Set(r.map(g=>g[3]))];
+ return r.length?gs.map(x=>`<div class="group"><h2>${x}</h2><dl>${r.filter(g=>g[3]===x).map(def).join('')}</dl></div>`).join(''):`<p>No encontré "${esc(q)}". Probá con otra palabra.</p>`}
+const glosario=()=>`<header class="band head"><h1>Glosario</h1><p>${GLOSARIO.length} definiciones cortas, con ejemplos de tu cámara.</p><input id="buscar" type="search" placeholder="Buscar: ISO, bokeh, RAW…" aria-label="Buscar una palabra" value="${esc(mem.q)}"></header><section class="band"><div id="lista" aria-live="polite">${lista(mem.q)}</div></section>`;
+let mazo=GLOSARIO.map((_,i)=>i),cara=false;
+const repaso=()=>`<header class="band head"><h1>Repaso</h1><p>Leé la palabra, decí la definición en voz alta y dala vuelta.</p></header><section class="band"><div class="flash"><button class="face" id="carta" aria-live="polite"></button><div class="row"><button class="btn sec" id="ant">Anterior</button><button class="btn" id="sig">Siguiente</button><button class="btn sec" id="mez">Mezclar</button></div><p class="save" id="cuenta"></p></div></section>`;
+function carta(){const g=GLOSARIO[mazo[mem.i]];$('#carta').innerHTML=cara?`<span>${g[1]}</span>${g[2]?`<span style="color:#ffc400">${g[2]}</span>`:''}`:`<strong>${g[0]}</strong><span>Tocá para ver la definición</span>`;$('#cuenta').textContent=`${mem.i+1} de ${mazo.length}`}
+const guardaVista=()=>window.claude?.hot?.snapshot?.(()=>({...mem,mazo}));
+
+function ver(arriba=true){const r=ruta(),L=LECCIONES[r];
+ V.innerHTML=L?leccion(r):r==='glosario'?glosario():r==='repaso'?repaso():curso();
+ document.querySelectorAll('nav a').forEach(a=>{const on=a.hash==='#'+(L||!['glosario','repaso'].includes(r)?'curso':r);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+ if(L)SIM[L.sim]($('#sim'));if(r==='repaso')carta();
+ if(arriba){scrollTo(0,0);V.focus({preventScroll:true})}}
+V.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const r=ruta();
+ if(t.dataset.m){const v=!ok(t.dataset.m);marcar(t.dataset.m,v);t.setAttribute('aria-pressed',v);t.textContent=v?'Misión hecha':'Marcar como hecha'}
+ else if(t.dataset.o){const f=t.closest('.q'),q=LECCIONES[r].q[+f.dataset.q],b=+t.dataset.o===q[2];t.classList.add(b?'si':'no');f.querySelector('p').textContent=b?'Correcto. '+q[3]:'No es esa. Probá otra.'}
+ else if(t.id==='hecha'){if(!ok(r))marcar(r,true);location.hash=ORDEN[ORDEN.indexOf(r)+1]||'curso'}
+ else if(t.id==='deshacer'){marcar(r,false);location.hash='curso'}
+ else if(t.id==='carta'){cara=!cara;carta()}
+ else if(['ant','sig','mez'].includes(t.id)){cara=false;if(t.id==='mez'){for(let i=mazo.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[mazo[i],mazo[j]]=[mazo[j],mazo[i]]}mem.i=0}else mem.i=(mem.i+(t.id==='sig'?1:-1)+mazo.length)%mazo.length;carta();guardaVista()}});
+V.addEventListener('input',e=>{if(e.target.id==='buscar'){mem.q=e.target.value;$('#lista').innerHTML=lista(mem.q);guardaVista()}});
+addEventListener('hashchange',()=>ver());
+const arranca=d=>{if(d?.mazo?.length===GLOSARIO.length){mazo=d.mazo;mem={q:d.q||'',i:d.i||0}}ver(false)};
+window.claude?.hot?.ready?window.claude.hot.ready(arranca):arranca();
+}
