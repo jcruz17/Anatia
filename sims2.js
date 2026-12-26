@@ -118,4 +118,5 @@ final(b){const F=['Una que abra: el lugar','Un retrato con luz de ventana','Un g
  const d=()=>{let n=0;b.querySelectorAll('[data-f]').forEach(x=>{const v=AVANCE.ok(x.dataset.f);n+=v;x.setAttribute('aria-pressed',v);x.classList.toggle('done',v)});b.querySelector('.say').innerHTML=n<10?`Tenés <b>${n} de 10</b>. La lista es una guía: podés cambiar alguna.`:'<b>¡Las 10!</b> Ordenalas y mandalas por el chat para la corrección final.'};
  b.addEventListener('click',e=>{const t=e.target.closest('[data-f]');if(t){AVANCE.marcar(t.dataset.f,!AVANCE.ok(t.dataset.f));d()}});d()}
 });
+window.DIBUJO={cuadro,pon,adulto};
 }

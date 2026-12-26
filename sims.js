@@ -53,7 +53,9 @@ function foto(box,{fondo='parque',x=300,y=376,s=1.25,run=false}={}){
 const blurF=n=>26/n, moveT=(d,v=1500)=>Math.min(150,v/d), noiseI=i=>Math.max(0,Math.log2(i/100)/7*.32-.03);
 const vel=d=>d>=1?`1/${d}`:`${1/d} s`;
 const slider=(id,name,max,val,a,b)=>`<div><label for="${id}"><span>${name}</span><output id="${id}-o" for="${id}"></output></label><input type="range" id="${id}" min="0" max="${max}" step="1" value="${val}"><div class="ends"><span>${a}</span><span>${b}</span></div></div>`;
-const wire=(root,id,vals,fmt,cb)=>{const r=root.querySelector('#'+id),o=root.querySelector(`#${id}-o`);const f=()=>{const v=vals[+r.value];o.textContent=fmt(v);r.setAttribute('aria-valuetext',fmt(v));cb(v)};r.addEventListener('input',f);return f};
+const wire=(root,id,vals,fmt,cb)=>{const r=root.querySelector('#'+id),o=root.querySelector(`#${id}-o`);const R=/^(F?[\d.,]+( ?(mm|cm|m|K))?|1\/\d+|ISO \d+|∞)$/,T=vals.map(fmt);
+ if(vals.length>2&&vals.length<=11&&T.every(x=>R.test(x))){const e=r.parentNode.querySelector('.ends'),n=vals.length;r.insertAdjacentHTML('afterend',`<div class="marcas" aria-hidden="true">${T.map((x,i)=>`<span class="${n>7&&i%2&&i<n-1||n>7&&n%2===0&&i===n-2?'sec':''}" style="left:calc(14px + ${i/(n-1)} * (100% - 28px))">${x.replace(/^ISO |^F| (mm|K)$/g,'')}</span>`).join('')}</div>`);if(e&&(!e.textContent||/\d/.test(e.textContent)))e.remove()}
+ const f=()=>{const v=vals[+r.value];r.style.setProperty('--p',r.value/r.max);o.textContent=fmt(v);r.setAttribute('aria-valuetext',fmt(v));cb(v)};r.addEventListener('input',f);return f};
 
 const PARTES={
  lente:['Lente','Los vidrios juntan la luz y la enfocan sobre el sensor. Fijate que la imagen llega dada vuelta: la cámara la endereza.'],

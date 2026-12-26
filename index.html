@@ -1,31 +1,36 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" style="background:#0c0c0e">
 <head>
 <meta charset="utf-8">
 <title>Fotografía desde cero</title>
 <meta name="description" content="Curso interactivo para aprender fotografía desde cero.">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
 <link rel="stylesheet" href="style.css">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-180.png">
-<meta name="theme-color" content="#0e0e10">
+<link rel="icon" href="icono-192.png">
+<link rel="apple-touch-icon" href="icono-180.png">
+<meta name="theme-color" content="#0c0c0e">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Fotografía">
 </head>
 <body>
 <nav aria-label="Secciones">
   <a href="#curso"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3l4.5 7.8M20.6 9.5h-9M19.5 17l-4.5-7.7M12 21l-4.5-7.8M3.4 14.5h9M4.5 7L9 14.7"/></svg>Curso</a>
+  <a href="#simulador"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>Simulador</a>
+  <a href="#menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8h4L9 5.5h6L16.5 8h4v11h-17z"/><circle cx="12" cy="13.2" r="3.4"/></svg>Menú</a>
   <a href="#glosario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h11a3 3 0 0 1 3 3v12H8a3 3 0 0 1-3-3zM5 16.5a3 3 0 0 1 3-3h11M9 8.5h6"/></svg>Glosario</a>
-  <a href="#repaso"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="8" width="13" height="12" rx="2"/><path d="M7.5 8V6a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2"/></svg>Repaso</a>
 </nav>
 <main id="vista" tabindex="-1"><div class="band"><h1>Fotografía desde cero</h1><p>Cargando el curso…</p></div></main>
 <script src="content.js"></script>
 <script src="content2.js"></script>
 <script src="sims.js"></script>
 <script src="sims2.js"></script>
+<script src="campo.js"></script>
+<script src="menu.js"></script>
 <script src="app.js"></script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')</script>
 </body>
