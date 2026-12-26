@@ -28,7 +28,7 @@ SIM.campo=b=>{let sen=0;const sl=(id,n,v,i)=>slider(id,n,v.length-1,i,'','');
  const d=()=>{const crop=SEN[sen][1],v={d:D[g('cd')],f:F[g('cf')],n:A[g('cn')],b:B[g('cb')]},r=calculo(v.d,v.f,v.n,crop);
   q('.esc-caja').innerHTML=escena(v,r);q('#ca').textContent=lim2(r.a);q('#cz').textContent=lim2(r.z);q('#ct').textContent=lim2(r.t);
   const fr=v.f/crop,cm=fr*fr*v.b/(v.n*v.d*1000*(v.d+v.b)),px=cm/(36/crop)*600,k=v.f/v.d*.0698;
-  q('.photo').innerHTML=cuadro({blur:Math.min(24,px*.5),bs:v.f/22+.09,suj:pon(adulto(),300,Math.max(388,130+372*k),k),alt:'Foto que resulta con estos valores'});
+  pintar(q('.photo'),cuadro({fondo:'amplio',blur:Math.min(60,px*.4),bs:v.f/22+.09,suj:pon(adulto(k),300,Math.max(388,140+376*k),k),alt:'Foto que resulta con estos valores'}));
   q('.say').innerHTML=(v.d+v.b<=r.z?'<b>Fondo dentro de la zona nítida.</b> Se va a leer con claridad.':r.t<.1?'<b>Zona mínima.</b> Si enfocás la nariz, los ojos pueden quedar blandos. Enfocá el ojo.':r.t<.5?'<b>Alcanza para una cara.</b> El fondo se separa. Para dos personas, ponelas a la misma distancia de la cámara.':r.t<2?'<b>Alcanza para una o dos filas.</b> El fondo queda fuera de la zona nítida.':'<b>Zona amplia.</b> Entra un grupo, y el fondo todavía queda afuera.')+(crop>1?` Con este sensor, ${v.f} mm es el equivalente: el lente real mide ${Math.round(fr)} mm.`:'');
   b.querySelectorAll('[data-sen]').forEach((x,i)=>x.setAttribute('aria-pressed',i===sen));
   b.querySelectorAll('[data-pre]').forEach((x,i)=>{const p=PRE[i];x.setAttribute('aria-pressed',p[1]===sen&&p[2]===v.d&&p[3]===v.f&&p[4]===v.n&&p[5]===v.b)})};
