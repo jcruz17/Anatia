@@ -115,3 +115,24 @@ final(b){const F=['Una que abra: el lugar','Un retrato con luz de ventana','Un g
 });
 window.DIBUJO={cuadro,pon,adulto,mov,ruido,salto};
 }
+// Histograma real: se cuentan los tonos de la misma foto que se está viendo.
+{
+const {cuadro,pon,adulto}=DIBUJO;
+const C=[
+ {n:'Ventana',b:-1.7,ok:[-.5,.4],im:[['casa',-110,-63,900,600],['nena',220,58,159,337]],h:{fondo:'casa',suj:pon(FO('nena',-56.8,-234,113.5,240.9),299.5,385.6,1.4)},ini:'La ventana engañó a la cámara y la nena quedó oscura. Sumá luz.',bien:'La nena se ve bien y el gráfico se abrió hacia el centro. Alguna zona de la ventana puede quedar blanca, y no importa.',po:'Todavía está oscura. Sumá un poco más.',mu:'Ahora la pared y la ventana se quemaron. Bajá un poco.'},
+ {n:'Noche',b:0,ok:[-.4,.5],im:[['noche',-92,-49,800,534],['mujer',206,96,192,439]],h:{fondo:'calle',noche:1,suj:pon(adulto(),302,522,1.05)},ini:'El gráfico está a la izquierda. ¿Hay que corregirlo? Probá.',bien:'Queda a la izquierda porque es de noche. La cara se ve: no toques nada.',po:'Se perdió el detalle en las sombras. Volvé hacia 0.',mu:'El gráfico quedó más al centro, pero la noche parece de día y las luces se quemaron.'},
+ {n:'Nieve',b:-1.3,ok:[-.5,.35],im:[['nieve',-40,-40,700,472]],h:{fondo:'nieve'},ini:'La cámara ve tanto blanco que oscurece todo: la nieve salió gris. Sumá luz.',bien:'La nieve es blanca y conserva detalle. Acá el gráfico va a la derecha, y está bien.',po:'La nieve todavía está gris. Sumá un poco más.',mu:'Se aplastó contra la derecha: la nieve perdió el detalle.'},
+ {n:'Sol fuerte',b:1.7,ok:[-.6,.4],im:[['lago',-120,-95,840,630]],h:{fondo:'paisaje'},ini:'Está aplastado contra la derecha: el cielo y la nieve se quemaron. Bajá la luz.',bien:'Volvieron el cielo y la nieve. No queda nada contra el borde.',po:'Te pasaste: ahora está oscura.',mu:'Todavía hay blancos sin detalle. Bajá un poco más.'}];
+const V=Array.from({length:19},(_,i)=>i-9),cache={};
+const imagen=n=>new Promise((s,f)=>{const i=new Image();i.onload=()=>s(i);i.onerror=f;i.src=`img/${n}.webp`});
+const tonos=c=>cache[c.n]??=Promise.all(c.im.map(x=>imagen(x[0]))).then(I=>{const k=Object.assign(document.createElement('canvas'),{width:150,height:100}).getContext('2d',{willReadFrequently:true});k.scale(.25,.25);I.forEach((im,i)=>k.drawImage(im,...c.im[i].slice(1)));const d=k.getImageData(0,0,150,100).data,h=new Float32Array(256);for(let i=0;i<d.length;i+=4)h[Math.round(d[i]*.3+d[i+1]*.59+d[i+2]*.11)]++;return h}).catch(e=>{delete cache[c.n];throw e});
+const curva=(v,ev)=>{const k=2**ev,x=(v/255)**2.2*k,y=ev>0&&x>.5?x+(.5+.5*(1-Math.exp(-(x-.5)/.5))-x)*Math.min(1,ev):x;return Math.min(1,y**(1/2.2))};
+SIM.histograma=b=>{let j=0,c=0,tocado=false,vez=0;
+ b.innerHTML=`<div class="chips tira" role="group" aria-label="Escenas">${C.map((x,i)=>`<button data-h="${i}">${x.n}</button>`).join('')}</div><div id="f"><div class="photo"></div><div class="hgr"><svg viewBox="0 0 300 84" preserveAspectRatio="none" role="img" aria-label="Histograma"></svg><div class="ends"><span>Negros</span><span>Blancos</span></div></div></div><div class="ctl"><div><label for="hc"><span>Compensación</span><output id="hc-o" for="hc"></output></label><input type="range" id="hc" min="0" max="18" step="1"><div class="ends"><span>Más oscura</span><span>Más clara</span></div></div><p class="say" aria-live="polite"></p></div>`;
+ const r=b.querySelector('#hc');
+ const d=()=>{const e=C[j],n=V[c+9]/3,t=e.b+n,yo=++vez;r.value=c+9;r.style.setProperty('--p',(c+9)/18);const tx=(n>0?'+':n<0?'−':'±')+Math.abs(n).toFixed(1);b.querySelector('#hc-o').textContent=tx;r.setAttribute('aria-valuetext',tx);
+  b.querySelectorAll('[data-h]').forEach((x,i)=>x.setAttribute('aria-pressed',i===j));pintar(b.querySelector('.photo'),cuadro({...e.h,ev:Math.abs(t)>.05?t:0}));
+  b.querySelector('.say').innerHTML=!tocado?`<b>${e.n}.</b> ${e.ini}`:t<e.ok[0]-.01?`<b>Falta luz.</b> ${e.po}`:t>e.ok[1]+.01?`<b>Sobra luz.</b> ${e.mu}`:`<b>Así está bien.</b> ${e.bien}`;
+  tonos(e).then(h=>{if(yo!==vez)return;const B=new Float32Array(50);h.forEach((q,v)=>{B[Math.min(49,curva(v,t)*50|0)]+=q});const s=15e3,m=Math.max(...B.slice(1,49),s*.03);b.querySelector('.hgr svg').innerHTML=[...B].map((q,i)=>`<rect x="${i*6}" y="${84-Math.min(84,q/m*78)}" width="5.2" height="${Math.min(84,q/m*78)}" fill="${(i===0||i===49)&&q>s*.05?'#ff5f4d':'#d5d7dd'}"/>`).join('')},()=>{})};
+ r.addEventListener('input',()=>{c=+r.value-9;tocado=true;d()});b.addEventListener('click',e=>{const t=e.target.closest('[data-h]');if(t){j=+t.dataset.h;c=0;tocado=false;d()}});d()};
+}
