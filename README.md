@@ -1,4 +1,4 @@
-# Fotografía desde cero
+# Photophy
 
 Curso interactivo en español. En el iPhone: abrir en Safari, Compartir, Agregar a inicio.
 
