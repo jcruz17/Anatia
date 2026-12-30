@@ -289,3 +289,14 @@ dl.aj{display:block;margin:12px 0 0}.aj>div{display:flex;justify-content:space-b
 .rev{list-style:none;margin:12px auto 0;padding:0}.rev li{padding-block:22px;border-top:1px solid var(--line)}.rev h3{margin-bottom:8px;max-width:60ch}.rev p{max-width:66ch}.rev .tu{color:var(--soft);text-decoration:line-through}.rev .era{font-weight:620;margin-bottom:6px}.rev a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
 .exa .mar{cursor:default}.exa small{color:var(--soft);font-variant-numeric:tabular-nums}.exfin{border-bottom:1px solid var(--line);margin-top:0}.exfin a{font-weight:640}
 .tema{color:var(--soft);font-size:15px;margin-bottom:6px}
+/* Taller de Lightroom */
+.taller{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:22px;padding:18px 20px;border-radius:14px;background:var(--card);text-decoration:none}.taller>span{display:grid;gap:2px}.taller b{font-weight:640}.taller small{font-size:15px;color:var(--soft)}
+.rev-foto{position:relative;max-width:680px;margin-inline:auto;display:flex;justify-content:center;align-items:center;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.rev-foto>canvas:first-child{display:block;max-width:100%;max-height:min(46vh,460px);border-radius:10px;background:#000}
+.rev-h{position:absolute;right:8px;top:8px;width:100px;height:40px;padding:4px;border-radius:6px;background:#000a}.rev-et{position:absolute;left:10px;top:10px;padding:3px 10px;border-radius:12px;background:#fff;color:#141416;font-size:14px;font-weight:620}.rev-et[hidden]{display:none}
+.rev-bar{display:flex;flex-wrap:wrap;gap:8px;max-width:680px;width:100%;margin-inline:auto}.rev-mia{position:relative;overflow:hidden}.rev-mia input{position:absolute;inset:0;opacity:0;font-size:100px;cursor:pointer}.rev-mia:focus-within{outline:2px solid #fff;outline-offset:2px}
+.revelar .chips{max-width:680px;width:100%;margin-inline:auto}.revelar .ctl{max-width:680px;gap:6px}.revelar .ctl label small{color:#8d8f98;font-size:13px;margin-left:4px}.revelar .say{max-width:680px;width:100%;margin-inline:auto}.rev-pan[hidden]{display:none}
+.revelar input.bi::-webkit-slider-runnable-track{background:linear-gradient(90deg,#484a51 calc(14px + var(--a,.5)*(100% - 28px)),var(--red) 0 calc(14px + var(--z,.5)*(100% - 28px)),#484a51 0)}
+.revelar input.bi::-moz-range-track{background:linear-gradient(90deg,#484a51 calc(14px + var(--a,.5)*(100% - 28px)),var(--red) 0 calc(14px + var(--z,.5)*(100% - 28px)),#484a51 0)}
+.receta{max-width:680px;width:100%;margin-inline:auto}.receta h3{margin-top:8px}.receta p{color:#a5a7b0;font-size:15px}
+.casos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 36px;margin-top:18px}.casos a{display:grid;gap:2px;padding:14px 0;border-top:1px solid #34363d;text-decoration:none}.casos b{font-weight:620}.casos span{color:var(--soft)}
+.revelar .say{min-height:3.1em;margin-block:0}

@@ -138,7 +138,7 @@ const GLOSARIO=[
 ['Temperatura de color','Qué tan cálida o fría es una luz. Se mide en kelvin.','Lámpara: unos 3000 K. Sol del mediodía: unos 5500 K.','La imagen'],
 ['Contraste','La diferencia entre las zonas claras y las oscuras.','','La imagen'],
 ['Saturación','La intensidad de los colores.','Subirla mucho arruina la piel.','La imagen'],
-['Altas luces','Las zonas más claras de la foto.','','La imagen'],
+['Altas luces','Las zonas más claras de la foto.','En Lightroom se llaman Iluminaciones.','La imagen'],
 ['Revelado','El ajuste de luz y color de una foto RAW en una app.','','La imagen'],
 ['Recorte','Quitar los bordes de una foto para mejorar el encuadre.','','La imagen'],
 ['Copia de seguridad','Una segunda copia de tus fotos guardada en otro lugar.','Hacela antes de formatear la tarjeta.','La imagen'],

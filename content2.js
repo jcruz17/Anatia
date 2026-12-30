@@ -133,7 +133,7 @@ telefono:{t:'¿Teléfono o cámara?',i:'La mejor cámara depende del momento. Us
 
 editar:{t:'Editar en cinco pasos',i:'Editar es terminar la foto, no disfrazarla. Primero la luz, después el color.',sim:'editar',
  p:[['1. Exposición','Que la cara se vea bien.'],['2. Contraste y sombras','Un poco de contraste da fuerza. Demasiado tapa detalles.'],['3. Color','Temperatura primero. La saturación, apenas.']],
- s:['Abrí una foto en Lightroom para el teléfono o en la app de Fotos.','Mové en orden: exposición, contraste, sombras, temperatura, saturación.','Compará con la original. Si se nota la edición, bajá a la mitad.','Copiá los ajustes a las otras fotos de la misma escena.'],
+ s:['Abrí una foto en Lightroom para el teléfono o en la app de Fotos.','Mové en orden: exposición, contraste, sombras, temperatura, saturación.','Compará con la original. Si se nota la edición, bajá a la mitad.','Copiá los ajustes a las otras fotos de la misma escena.','Para practicar cada control, entrá al <a href="#lightroom">Taller de Lightroom</a>.'],
  g:['Contraste','Saturación','Altas luces','Temperatura de color'],
  q:[['Al editar, ya enderezada la foto, ¿qué ajustás primero?',['La saturación','La exposición','La nitidez','El filtro'],1,'Con la luz corregida, el color ya mejora.'],['Al editar, la piel quedó naranja fuerte. ¿Qué bajás?',['Saturación o temperatura','Nitidez','El contraste','El tamaño'],0,'La piel delata cualquier exceso de color.']]},
 recortar:{t:'Recortar y enderezar',i:'Recortar es encuadrar otra vez. Sirve para corregir y para aprender qué sobraba.',sim:'recortar',
